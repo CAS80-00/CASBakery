@@ -311,7 +311,7 @@ Low stock and out of<br>stock alert	Sent to ADMIN_NOTIFY_EMAIL (English) once wh
 Profile change alert	Sent to the primary owner for any profile creation, modification,<br>deactivation, reactivation, role or permission change, and<br>blocked attempts to change theprimaryowner
 
 11. Frontend spec (React with Vite)
-Tooling: React, Vite (vite.config.js sets envPrefix to REACT_APP_), Tailwind CSS, React Router, cart in React Context persisted in localStorage. Brand colors and fonts are defined below and live in the Tailwind theme config; the logo is TBD.
+Tooling: React, Vite (vite.config.js sets envPrefix to REACT_APP_), Tailwind CSS, React Router, cart in React Context persisted in localStorage. Brand colors and fonts are defined below and live in the Tailwind theme config; the logo asset is cas-bakery-logo.
 Brand colors and fonts
 The site palette is fixed as five CSS variables, defined once in styles/index.css under :root and mapped to Tailwind theme colors in tailwind.config.js (bg, surface, cta, badge, text). Components use these tokens and never hard-coded hex values.
 :root { --bg: #FDF8FA; --surface: #E8F2EA; --cta: #84A98C; --badge: #84A98C; --text: #2D2123; }
@@ -330,7 +330,7 @@ Tokens: tailwind.config.js defines fontFamily.heading as Playfair Display, Georg
 Email: status emails use a web-safe stack (Georgia for headings, Arial for body) because mail apps do not load custom fonts.
 Folder structure (frontend/)
 Folder or file<br>public/images	Contents<br>Static site images (hero, placeholders)
-public/logos	Logo files (TBD)
+public/logos	Logo files. Use the stored cas-bakery-logo asset for the public header.
 component/	All reusable .jsx components
 layout/AppLayout.jsx	Public layout: header (logo and store name, and tabs that<br>depend on the page: About Us, Orders and Shopping cart on<br>the home page; Home, Products, Cart and Orders on every<br>other page; the tab of the current page is clearly highlighted),<br>body (page outlet) and footer (Terms and Conditions link,<br>PrivacyPolicylink,About Us link,editable signature)
 pages/	All .jsx pages: pages/public and pages/AdminCAS
@@ -393,7 +393,7 @@ Payment form states: Pay is enabled only when every required field is valid, the
 Hold countdown: shown from the payment step, see the Stripe section. At zero the checkout locks and offers Start again.
 Mobile-first and responsive in desktop, landscape phone and portrait phone views (see Responsive design), accessible forms, clear English labels. The cart and the cookie choice (cas_cookie_preferences) are stored in localStorage; nothing else is stored in localStorage or sessionStorage, and the admin session is never exposed to JavaScript.
 Page layout and Terms and Conditions
-Every public page, and the admin login page, uses the same three parts: a header with the logo and the store name (a logo file in public/logos, TBD until the brand is provided; the name comes from settings.store_name) plus navigation, a body where the page content renders, and a footer. The admin screens after sign-in (the dashboard and everything under /AdminCAS) use their own layout with a side menu and do not show the public header and footer.
+Every public page, and the admin login page, uses the same three parts: a header with the logo and the store name (the cas-bakery-logo asset stored in public/logos; the name comes from settings.store_name) plus navigation, a body where the page content renders, and a footer. The admin screens after sign-in (the dashboard and everything under /AdminCAS) use their own layout with a side menu and do not show the public header and footer.
 The footer contains a Terms and Conditions link to /terms, a Privacy Policy link to /privacy, the About Us link and an editable signature line (default CAS Bakery 2027). The signature is plain text edited by an admin in /AdminCAS/settings and stored in settings.footer_signature; it is rendered as text, never as HTML. The checkout refund policy checkbox links to /terms and the customer form links to /privacy.
 The Terms and Conditions and Privacy Policy texts are stored in Neon (the same PostgreSQL database, tables legal_pages and legal_page_versions). They are not files in the frontend, so admins can change them without a new deploy.
 Editing: the editors at /AdminCAS/terms and /AdminCAS/privacy work with Markdown text, a live preview, a Publish button and a version history with Restore. A publish always creates a new version; nothing is overwritten.
@@ -719,7 +719,7 @@ Each task is built, tested and checked against the spec before the next starts.
 3 Payments	14 Cart actions, checkout steps and refund policy checkbox. 15<br>/checkout/start with the 30-minute hold, countdown and Stripe<br>PaymentIntent. 16 Embedded Stripe form (cards, Apple Pay, Google Pay),<br>3D Secure, error handling and double-click protection. 17 Webhook,<br>idempotency,successpagepolling,expiry job and lazyrelease.
 	18 Order lookup, timeline, client cancellation. 19 Refund service. 20<br>Admin orders, transitions, daily view and report. 21 Email service with
 4 Orders<br>and emails	modes, templates, log and retries. 32 Email handling: templates per<br>status, editor with preview, automatic sending on status change, the<br>orders list by date and slot time (section 10 and A-22), built after tasks 20<br>and 21. 33 About Us page: pictures in Cloudinary, text card, admin screen<br>andpublicpage(section 21 and A-23),built after tasks 10 and 28.
-	22 Brand styling with the palette in section 11 (fonts and colors set, logo<br>TBD), accessibility and responsive checks in the three views (desktop,<br>landscape phone, portrait phone). 23 Security review against the session<br>and additional security requirements in section 12. 24 End-to-end tests<br>and deployment: Render (backend), Cloudflare Pages with the /api proxy<br>Function (frontend), Neon, Stripe test mode. 25 Demo seed script and<br>README. 26 SEO fields, head tags, JSON-LD and sitemap (section 15),<br>then the optional AI auto-complete if a provider is chosen. 27 Cookie
+	22 Brand styling with the palette in section 11 (fonts and colors set, logo asset cas-bakery-logo), accessibility and responsive checks in the three views (desktop,<br>landscape phone, portrait phone). 23 Security review against the session<br>and additional security requirements in section 12. 24 End-to-end tests<br>and deployment: Render (backend), Cloudflare Pages with the /api proxy<br>Function (frontend), Neon, Stripe test mode. 25 Demo seed script and<br>README. 26 SEO fields, head tags, JSON-LD and sitemap (section 15),<br>then the optional AI auto-complete if a provider is chosen. 27 Cookie
 5 Polish and<br>demo	consent banner, preferences modal and consent-gated scripts (section<br>16). 28 Inventory: categories, product cards, Cloudinary pictures, stock<br>periods and the low-stock email (section 17), built right after tasks 7 and<br>10. 29 Gift Cards and promotions: promotion codes, automatic discounts<br>tab, gift cards, checkout fields, gift card holds and redemption (section<br>18), built after tasks 8 and 12. 30 Banners: banners screen, status<br>calculation, the limit of 3 active banners and the moving banner strip on<br>the home page (section 19), built after tasks 10 and 29. 31 Home page:<br>header tabs, welcome banner, photo banner with the 7-second transition,<br>the two toggles and the home content endpoints (section 20), built after<br>tasks 10 and 30.
 
 Deployment (Render backend, Cloudflare Pages frontend, Neon)
@@ -1019,7 +1019,7 @@ The home page shows the active banners at the top, moving right to left; hover, 
 Goal: a welcoming first page where the visitor can reach the About Us page, look up an order and open the cart, reads a welcome message, sees photos of the bakery and finds the catalogue cards created by the admin. Everything is in English and works in desktop, landscape phone and portrait phone views.
 Page order (top to bottom)
 1	Moving<br>banners	Only when banners are active (section 19): up to 3 rows at the very top,<br>above the header.
-2	Header	Logo and store name (links to the home page) and the tabs: About Us<br>(/about-us), Orders (/order/lookup) and Shopping cart (/cart, with the<br>number of items). On every other page the tabs are Home, Products,<br>Cart and Orders(see Header tabs).
+2	Header	cas-bakery-logo and store name (both link to the home page) and the tabs: About Us<br>(/about-us), Orders (/order/lookup) and Shopping cart (/cart, with the<br>number of items). On every other page the tabs are Home, Products,<br>Cart and Orders(see Header tabs).
 3	Welcome<br>banner	A title and a message written by the admin.
 4	Photo<br>banner	Up to 5 pictures added by the admin, changing automatically every 7<br>seconds.
 5	Catalogue<br>cards	The See all Products card and the published category cards created by<br>the admin in the inventory (section 17). Product cards are on /menu.
